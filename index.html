@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BlowSnow – Cornwall Snow Removal</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --navy:        #0d1b2a;
+      --blue-dark:   #1b3a5c;
+      --blue-mid:    #2e6da4;
+      --blue-light:  #5ba3d9;
+      --ice:         #e8f4fd;
+      --silver:      #b8cfe0;
+      --white:       #ffffff;
+      --text-dark:   #0d1b2a;
+      --text-mid:    #2d4a6e;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Georgia', serif;
+      color: var(--text-dark);
+      background: var(--ice);
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 2.5rem;
+      background: rgba(13, 27, 42, 0.96);
+      backdrop-filter: blur(6px);
+      box-shadow: 0 2px 12px rgba(0,0,0,0.35);
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      text-decoration: none;
+    }
+
+    .nav-logo .flake { font-size: 1.6rem; }
+
+    .nav-logo span {
+      font-size: 1.25rem;
+      font-weight: bold;
+      color: var(--white);
+      letter-spacing: 1px;
+    }
+
+    .nav-logo .logo-accent { color: var(--blue-light); }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: rgba(255,255,255,0.85);
+      text-decoration: none;
+      font-family: 'Arial', sans-serif;
+      font-size: 0.9rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--blue-light); }
+
+    /* Language toggle */
+    .lang-toggle {
+      display: flex;
+      align-items: center;
+      background: rgba(255,255,255,0.1);
+      border-radius: 50px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+
+    .lang-btn {
+      background: none;
+      border: none;
+      color: rgba(255,255,255,0.6);
+      font-family: 'Arial', sans-serif;
+      font-size: 0.78rem;
+      font-weight: bold;
+      letter-spacing: 1px;
+      padding: 0.3rem 0.75rem;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .lang-btn.active {
+      background: var(--blue-mid);
+      color: var(--white);
+      border-radius: 50px;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 6rem 2rem 4rem;
+      overflow: hidden;
+    }
+
+    .hero-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(13,27,42,0.72), rgba(27,58,92,0.58));
+      z-index: 1;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(91,163,217,0.2);
+      border: 1px solid var(--blue-light);
+      color: var(--blue-light);
+      font-family: 'Arial', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      padding: 0.4rem 1.2rem;
+      border-radius: 50px;
+      margin-bottom: 1.4rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.6rem, 6vw, 4.4rem);
+      color: var(--white);
+      line-height: 1.12;
+      margin-bottom: 1rem;
+      text-shadow: 0 2px 14px rgba(0,0,0,0.5);
+    }
+
+    .hero h1 span { color: var(--blue-light); }
+
+    .hero p {
+      font-size: 1.15rem;
+      color: rgba(255,255,255,0.88);
+      max-width: 520px;
+      margin-bottom: 2.4rem;
+      line-height: 1.75;
+    }
+
+    .btn-group { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+
+    .btn {
+      display: inline-block;
+      padding: 0.9rem 2.3rem;
+      border-radius: 4px;
+      font-family: 'Arial', sans-serif;
+      font-size: 0.9rem;
+      font-weight: bold;
+      letter-spacing: 0.5px;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.3); }
+
+    .btn-primary { background: var(--blue-mid); color: var(--white); }
+    .btn-outline {
+      background: transparent;
+      border: 2px solid var(--white);
+      color: var(--white);
+    }
+
+    /* ── SECTION SHARED ── */
+    section { padding: 5rem 2rem; }
+
+    .section-label {
+      font-family: 'Arial', sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 3.5px;
+      text-transform: uppercase;
+      color: var(--blue-mid);
+      margin-bottom: 0.6rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      color: var(--navy);
+      margin-bottom: 1rem;
+      line-height: 1.2;
+    }
+
+    .section-sub {
+      font-size: 1rem;
+      color: var(--text-mid);
+      line-height: 1.75;
+      max-width: 560px;
+    }
+
+    .centered { text-align: center; }
+    .centered .section-sub { margin: 0 auto; }
+
+    /* ── SERVICES ── */
+    #services { background: var(--white); }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.8rem;
+      max-width: 1000px;
+      margin: 3rem auto 0;
+    }
+
+    .service-card {
+      background: var(--ice);
+      border-radius: 10px;
+      padding: 2.2rem 1.8rem;
+      border-top: 4px solid var(--blue-mid);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .service-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(46,109,164,0.15);
+    }
+
+    .service-icon { font-size: 2.4rem; margin-bottom: 1rem; }
+
+    .service-card h3 {
+      font-size: 1.2rem;
+      color: var(--navy);
+      margin-bottom: 0.6rem;
+    }
+
+    .service-card p {
+      font-size: 0.93rem;
+      color: var(--text-mid);
+      line-height: 1.65;
+    }
+
+    /* ── WHY US ── */
+    #why { background: var(--navy); color: var(--white); }
+
+    #why .section-label { color: var(--blue-light); }
+    #why .section-title { color: var(--white); }
+    #why .section-sub   { color: rgba(255,255,255,0.75); }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      max-width: 1000px;
+      margin: 3rem auto 0;
+    }
+
+    .why-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 8px;
+      padding: 1.8rem 1.4rem;
+      text-align: center;
+    }
+
+    .why-card .icon { font-size: 2rem; margin-bottom: 0.7rem; }
+    .why-card h4 { color: var(--blue-light); margin-bottom: 0.4rem; font-size: 1rem; }
+    .why-card p  { font-size: 0.88rem; color: rgba(255,255,255,0.7); line-height: 1.6; }
+
+    /* ── CONTACT ── */
+    #contact { background: var(--ice); }
+
+    .contact-wrapper {
+      display: flex;
+      justify-content: center;
+      max-width: 960px;
+      margin: 3rem auto 0;
+    }
+
+    .contact-info h3 {
+      font-size: 1.3rem;
+      color: var(--navy);
+      margin-bottom: 1.4rem;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.9rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .contact-item .ci-icon {
+      font-size: 1.3rem;
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+
+    .contact-item .ci-text strong {
+      display: block;
+      color: var(--navy);
+      font-size: 0.85rem;
+      font-family: 'Arial', sans-serif;
+      letter-spacing: 0.5px;
+    }
+
+    .contact-item .ci-text a,
+    .contact-item .ci-text span {
+      color: var(--text-mid);
+      font-size: 0.95rem;
+      text-decoration: none;
+    }
+
+    .contact-item .ci-text a:hover { color: var(--blue-mid); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--navy);
+      color: rgba(255,255,255,0.55);
+      text-align: center;
+      padding: 2rem 1rem;
+      font-family: 'Arial', sans-serif;
+      font-size: 0.82rem;
+    }
+
+    footer .footer-logo {
+      font-size: 1.1rem;
+      color: var(--white);
+      margin-bottom: 0.4rem;
+      font-family: 'Georgia', serif;
+    }
+
+    footer a { color: var(--blue-light); text-decoration: none; }
+
+    /* ── MOBILE ── */
+    @media (max-width: 680px) {
+      nav { padding: 1rem 1.2rem; flex-wrap: wrap; gap: 0.6rem; }
+      .nav-right { gap: 1rem; }
+      .nav-links { gap: 1rem; }
+      .nav-links a { font-size: 0.78rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══ NAV ══ -->
+<nav>
+  <a href="#home" class="nav-logo">
+    <span class="flake">❄️</span>
+    <span>Blow<span class="logo-accent">Snow</span></span>
+  </a>
+  <div class="nav-right">
+    <ul class="nav-links">
+      <li><a href="#services" data-en="Services" data-fr="Services">Services</a></li>
+      <li><a href="#why"      data-en="Why Us"   data-fr="Pourquoi Nous">Why Us</a></li>
+      <li><a href="#contact"  data-en="Contact"  data-fr="Contact">Contact</a></li>
+    </ul>
+    <div class="lang-toggle">
+      <button class="lang-btn active" onclick="setLang('en')">EN</button>
+      <button class="lang-btn"        onclick="setLang('fr')">FR</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section class="hero" id="home">
+  <video class="hero-video" autoplay muted loop playsinline>
+    <source src="JohnDeere.mp4" type="video/mp4" />
+  </video>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="hero-badge" data-en="Cornwall's Trusted Snow Removal" data-fr="Le déneigement de confiance à Cornwall">Cornwall's Trusted Snow Removal</p>
+    <h1 data-en="Clear Driveways.<br><span>Every Storm.</span>" data-fr="Entrées dégagées.<br><span>Chaque tempête.</span>">Clear Driveways.<br><span>Every Storm.</span></h1>
+    <p data-en="Fast, reliable driveway snow removal for Cornwall and surrounding areas — so you never have to pick up a shovel." data-fr="Déneigement rapide et fiable des entrées à Cornwall et dans les environs — pour que vous n'ayez plus jamais à prendre une pelle.">Fast, reliable driveway snow removal for Cornwall and surrounding areas — so you never have to pick up a shovel.</p>
+    <div class="btn-group">
+      <a href="#contact" class="btn btn-primary" data-en="Get a Free Quote" data-fr="Obtenir une soumission gratuite">Get a Free Quote</a>
+      <a href="#services" class="btn btn-outline" data-en="Our Services" data-fr="Nos Services">Our Services</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SERVICES ══ -->
+<section id="services">
+  <div class="centered">
+    <p class="section-label"  data-en="What We Do"             data-fr="Ce Que Nous Faisons">What We Do</p>
+    <h2 class="section-title" data-en="Driveway Snow Removal"  data-fr="Déneigement d'entrées">Driveway Snow Removal</h2>
+    <p class="section-sub"    data-en="We specialize in one thing and we do it right — keeping your driveway clear all winter long." data-fr="Nous nous spécialisons dans une seule chose et nous la faisons bien — garder votre entrée dégagée tout l'hiver.">We specialize in one thing and we do it right — keeping your driveway clear all winter long.</p>
+  </div>
+
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">❄️</div>
+      <h3 data-en="Post-Storm Clearing" data-fr="Déneigement après tempête">Post-Storm Clearing</h3>
+      <p  data-en="After every snowfall, we clear your driveway completely — no piles blocking your exit, no scraping left for you." data-fr="Après chaque chute de neige, nous dégageons complètement votre entrée — aucun banc de neige bloquant votre sortie, aucun grattage pour vous.">After every snowfall, we clear your driveway completely — no piles blocking your exit, no scraping left for you.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🧂</div>
+      <h3 data-en="Salting & De-Icing"  data-fr="Salage et déglaçage">Salting & De-Icing</h3>
+      <p  data-en="We apply salt or sand as needed to eliminate ice and keep your driveway safe for your family and vehicles." data-fr="Nous appliquons du sel ou du sable au besoin pour éliminer la glace et assurer la sécurité de votre entrée.">We apply salt or sand as needed to eliminate ice and keep your driveway safe for your family and vehicles.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">📋</div>
+      <h3 data-en="Seasonal Contracts"  data-fr="Contrats saisonniers">Seasonal Contracts</h3>
+      <p  data-en="Sign up for the season and forget about it. Priority service, consistent visits, and one flat rate all winter." data-fr="Inscrivez-vous pour la saison et n'y pensez plus. Service prioritaire, visites régulières et tarif fixe tout l'hiver.">Sign up for the season and forget about it. Priority service, consistent visits, and one flat rate all winter.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ WHY US ══ -->
+<section id="why">
+  <div class="centered">
+    <p class="section-label"  data-en="Why Choose Us"           data-fr="Pourquoi Nous Choisir">Why Choose Us</p>
+    <h2 class="section-title" data-en="The BlowSnow Difference" data-fr="La Différence BlowSnow">The BlowSnow Difference</h2>
+    <p class="section-sub"    data-en="We built BlowSnow for Cornwall homeowners who want reliable, no-fuss snow removal they can count on." data-fr="Nous avons créé BlowSnow pour les propriétaires de Cornwall qui veulent un déneigement fiable et sans tracas.">We built BlowSnow for Cornwall homeowners who want reliable, no-fuss snow removal they can count on.</p>
+  </div>
+
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="icon">📍</div>
+      <h4 data-en="Local & Close By"  data-fr="Locaux et proches">Local & Close By</h4>
+      <p  data-en="We're based right here in Cornwall — faster response, no long waits after big storms." data-fr="Nous sommes basés ici même à Cornwall — réponse plus rapide, pas de longue attente après les grosses tempêtes.">We're based right here in Cornwall — faster response, no long waits after big storms.</p>
+    </div>
+    <div class="why-card">
+      <div class="icon">⚡</div>
+      <h4 data-en="Fast Response"     data-fr="Réponse rapide">Fast Response</h4>
+      <p  data-en="We're out clearing driveways while the storm is still going — so you wake up to a clear path." data-fr="Nous dégageons les entrées pendant que la tempête est encore en cours — pour que vous vous réveilliez avec un chemin libre.">We're out clearing driveways while the storm is still going — so you wake up to a clear path.</p>
+    </div>
+    <div class="why-card">
+      <div class="icon">💰</div>
+      <h4 data-en="Fair Pricing"      data-fr="Prix équitables">Fair Pricing</h4>
+      <p  data-en="Straightforward rates with no surprise fees — just honest work at an honest price." data-fr="Des tarifs clairs sans frais surprises — juste un travail honnête à un prix honnête.">Straightforward rates with no surprise fees — just honest work at an honest price.</p>
+    </div>
+    <div class="why-card">
+      <div class="icon">🤝</div>
+      <h4 data-en="Dependable"        data-fr="Fiables">Dependable</h4>
+      <p  data-en="When snow falls, we show up. Simple as that. Your driveway is always our priority." data-fr="Quand la neige tombe, on se présente. C'est aussi simple que ça. Votre entrée est toujours notre priorité.">When snow falls, we show up. Simple as that. Your driveway is always our priority.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CONTACT ══ -->
+<section id="contact">
+  <div class="centered">
+    <p class="section-label"  data-en="Get In Touch"         data-fr="Contactez-Nous">Get In Touch</p>
+    <h2 class="section-title" data-en="Request a Free Quote" data-fr="Demandez une Soumission Gratuite">Request a Free Quote</h2>
+    <p class="section-sub"    data-en="Ready for a stress-free winter? Give us a call — we'd love to take care of your driveway." data-fr="Prêt pour un hiver sans stress? Appelez-nous — nous serons ravis de nous occuper de votre entrée.">Ready for a stress-free winter? Give us a call — we'd love to take care of your driveway.</p>
+  </div>
+
+  <div class="contact-wrapper">
+    <div class="contact-info">
+      <h3 data-en="Contact Information" data-fr="Informations de Contact">Contact Information</h3>
+
+      <div class="contact-item">
+        <span class="ci-icon">📞</span>
+        <div class="ci-text">
+          <strong data-en="Phone"        data-fr="Téléphone">Phone</strong>
+          <a href="tel:6133628702">613-362-8702</a>
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <span class="ci-icon">📍</span>
+        <div class="ci-text">
+          <strong data-en="Service Area" data-fr="Zone de service">Service Area</strong>
+          <span data-en="Cornwall & Surrounding Areas" data-fr="Cornwall et les environs">Cornwall & Surrounding Areas</span>
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <span class="ci-icon">🕐</span>
+        <div class="ci-text">
+          <strong data-en="Availability" data-fr="Disponibilité">Availability</strong>
+          <span data-en="Available 7 days a week during winter season" data-fr="Disponible 7 jours sur 7 pendant la saison hivernale">Available 7 days a week during winter season</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <p class="footer-logo">❄️ BlowSnow Snow Removal</p>
+  <p>Cornwall, Ontario &nbsp;|&nbsp; <a href="tel:6133628702">613-362-8702</a></p>
+  <p style="margin-top:0.6rem;" data-en="&copy; 2026 BlowSnow. All rights reserved." data-fr="&copy; 2026 BlowSnow. Tous droits réservés.">&copy; 2026 BlowSnow. All rights reserved.</p>
+</footer>
+
+<script>
+  // ── Language system ──
+  let currentLang = 'en';
+
+  function setLang(lang) {
+    currentLang = lang;
+    document.documentElement.lang = lang;
+
+    document.querySelectorAll('[data-en]').forEach(el => {
+      const text = el.getAttribute('data-' + lang);
+      if (text) el.innerHTML = text;
+    });
+
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.textContent === lang.toUpperCase());
+    });
+  }
+
+  // ── Nav scroll highlight ──
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(sec => {
+      if (window.scrollY >= sec.offsetTop - 80) current = sec.id;
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current ? '#5ba3d9' : '';
+    });
+  });
+</script>
+
+</body>
+</html>
